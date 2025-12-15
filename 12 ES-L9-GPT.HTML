@@ -1,0 +1,1833 @@
+<CENTER>
+<p style="color: blue; background-color: yellow;font-size:25;">
+    <b>CREATED BY P.SIVA PG CS TEACHER GHSS-PANNAIPURAM</b>
+</p>
+<span style="color: #FFFFFF; background-color: #000000;">
+    </span>
+</CENTER>
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>தமிழ் வினாடி வினா (20 வினாக்கள்)</title>
+  <style>
+    :root{
+      --bg0:#070a14;
+      --bg1:#0b1534;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.06);
+      --line: rgba(255,255,255,.12);
+      --line2: rgba(255,255,255,.18);
+      --text: #ecf0ff;
+      --muted:#b9c2ff;
+      --muted2:#94a3c4;
+      --accent:#7c3aed;
+      --accent2:#22c55e;
+      --danger:#ef4444;
+      --warn:#f59e0b;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --shadow2: 0 10px 28px rgba(0,0,0,.35);
+      --focus: rgba(124,58,237,.35);
+      --radius: 18px;
+      --radius2: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans Tamil", Latha, Arial, sans-serif;
+      --optbg: rgba(10, 14, 30, .42);
+      --optbg2: rgba(255,255,255,.08);
+      --goodBg: rgba(34,197,94,.14);
+      --badBg: rgba(239,68,68,.12);
+      --naBg: rgba(245,158,11,.12);
+    }
+
+    body[data-theme="light"]{
+      --bg0:#f6f7ff;
+      --bg1:#e8ecff;
+      --card: rgba(15, 23, 42, .06);
+      --card2: rgba(15, 23, 42, .045);
+      --line: rgba(15, 23, 42, .12);
+      --line2: rgba(15, 23, 42, .18);
+      --text:#0b1220;
+      --muted:#334155;
+      --muted2:#64748b;
+      --shadow: 0 18px 60px rgba(2,6,23,.18);
+      --shadow2: 0 10px 28px rgba(2,6,23,.14);
+      --optbg: rgba(255,255,255,.7);
+      --optbg2: rgba(15, 23, 42, .05);
+      --goodBg: rgba(34,197,94,.16);
+      --badBg: rgba(239,68,68,.14);
+      --naBg: rgba(245,158,11,.14);
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% 10%, rgba(124,58,237,.32), transparent 60%),
+        radial-gradient(1100px 650px at 90% 0%, rgba(34,197,94,.18), transparent 55%),
+        radial-gradient(900px 600px at 80% 90%, rgba(59,130,246,.16), transparent 55%),
+        linear-gradient(160deg, var(--bg0), var(--bg1));
+      overflow-x: hidden;
+    }
+
+    a{ color: inherit; }
+
+    .backdrop{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .85;
+      filter: saturate(1.05);
+    }
+    .blob{
+      position:absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(124,58,237,.55), rgba(124,58,237,.05) 60%, transparent 72%);
+      mix-blend-mode: screen;
+      filter: blur(1px);
+      transform: translate3d(0,0,0);
+      animation: float 14s ease-in-out infinite;
+    }
+    .blob.b2{
+      width: 620px; height: 620px;
+      background: radial-gradient(circle at 40% 35%, rgba(34,197,94,.42), rgba(34,197,94,.06) 62%, transparent 74%);
+      left: 70%;
+      top: -80px;
+      animation-duration: 17s;
+    }
+    .blob.b1{ left:-120px; top: 20%; }
+    .blob.b3{
+      width: 720px; height: 720px;
+      background: radial-gradient(circle at 40% 35%, rgba(59,130,246,.35), rgba(59,130,246,.05) 62%, transparent 76%);
+      left: 45%;
+      top: 62%;
+      animation-duration: 20s;
+    }
+    @keyframes float{
+      0%,100%{ transform: translate(0,0) scale(1); opacity:.9; }
+      50%{ transform: translate(24px,-18px) scale(1.03); opacity:.7; }
+    }
+
+    .app{
+      position: relative;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(0,0,0,.38), rgba(0,0,0,.08));
+      border-bottom: 1px solid var(--line);
+    }
+    body[data-theme="light"] .topbar{
+      background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.6));
+    }
+    .topbarInner{
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display:flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand{
+      display:flex;
+      gap: 12px;
+      align-items: center;
+      min-width: 0;
+    }
+    .logo{
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(34,197,94,.75));
+      box-shadow: 0 14px 34px rgba(124,58,237,.25);
+      display:grid;
+      place-items:center;
+      font-weight: 900;
+      letter-spacing: .5px;
+      color: white;
+      user-select: none;
+    }
+    .brandText{
+      display:flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .title{
+      font-size: 16px;
+      font-weight: 820;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .subtitle{
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .actions{
+      display:flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease, background .14s ease, opacity .14s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,.12);
+      font-weight: 700;
+      letter-spacing: .1px;
+      user-select: none;
+    }
+    .btn:hover{ transform: translateY(-1px); border-color: var(--line2); }
+    .btn:active{ transform: translateY(0px) scale(.99); }
+    .btn:focus-visible{ outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    .btn.primary{
+      border: 0;
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(59,130,246,.8));
+      box-shadow: 0 18px 40px rgba(124,58,237,.22);
+      color: white;
+    }
+    .btn.danger{
+      border: 0;
+      background: linear-gradient(135deg, rgba(239,68,68,.95), rgba(245,158,11,.82));
+      box-shadow: 0 18px 40px rgba(239,68,68,.18);
+      color: white;
+    }
+    .btn.ghost{
+      background: rgba(255,255,255,.06);
+    }
+    .btn.small{ padding: 8px 10px; border-radius: 11px; font-weight: 800; }
+    .btn.icon{
+      display:flex; gap: 8px; align-items:center;
+    }
+
+    .main{
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 26px;
+      flex: 1;
+      display: block;
+    }
+
+    .view{
+      animation: fadeIn .22s ease both;
+    }
+    @keyframes fadeIn{
+      from{ opacity: 0; transform: translateY(6px); }
+      to{ opacity: 1; transform: translateY(0); }
+    }
+    .hidden{ display:none !important; }
+
+    .layout{
+      display:grid;
+      grid-template-columns: 260px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel{
+      position: sticky;
+      top: 82px;
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow2);
+      overflow: hidden;
+    }
+    .panelHeader{
+      padding: 14px 14px 12px;
+      display:flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    .panelHeader .h{
+      font-weight: 900;
+      letter-spacing: .2px;
+      font-size: 14px;
+    }
+    .panelHeader .s{
+      color: var(--muted);
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+    .navGrid{
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .qJump{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      height: 38px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 850;
+      box-shadow: 0 10px 16px rgba(0,0,0,.10);
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .qJump:hover{ transform: translateY(-1px); border-color: var(--line2); }
+    .qJump:focus-visible{ outline: 3px solid var(--focus); outline-offset: 2px; }
+    .qJump.answered{
+      border-color: rgba(34,197,94,.55);
+      background: rgba(34,197,94,.12);
+    }
+    .qJump.flagged{
+      border-color: rgba(245,158,11,.6);
+      box-shadow: 0 0 0 2px rgba(245,158,11,.18) inset, 0 10px 16px rgba(0,0,0,.10);
+    }
+
+    .legend{
+      padding: 0 12px 14px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill{
+      display:inline-flex;
+      gap: 8px;
+      align-items:center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      user-select: none;
+    }
+    .dot{
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.35);
+    }
+    .pill.good .dot{ background: rgba(34,197,94,.9); }
+    .pill.warn .dot{ background: rgba(245,158,11,.95); }
+    .pill.neutral .dot{ background: rgba(148,163,184,.9); }
+
+    .content{
+      display:flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .hero{
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .heroTop{
+      padding: 14px 14px 12px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    .heroTop .note{
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .chips{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items:center;
+    }
+    .chip{
+      display:inline-flex;
+      gap: 8px;
+      align-items:center;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 850;
+      color: var(--muted);
+      user-select: none;
+    }
+    .chip strong{
+      color: var(--text);
+      font-family: var(--mono);
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+
+    .heroMid{
+      padding: 12px 14px 14px;
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progressRow{
+      display:flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .progressRow .stat{
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .progressRow .stat strong{
+      color: var(--text);
+      font-family: var(--mono);
+    }
+    .bar{
+      height: 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      overflow:hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .bar > i{
+      display:block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(124,58,237,.95), rgba(34,197,94,.8));
+      box-shadow: 0 10px 22px rgba(124,58,237,.18);
+      transition: width .25s ease;
+    }
+
+    .questionList{
+      display:flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qcard{
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      box-shadow: var(--shadow2);
+      overflow: hidden;
+    }
+    .qhead{
+      padding: 12px 12px 10px;
+      display:flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    .qtitle{
+      display:flex;
+      gap: 10px;
+      align-items: flex-start;
+      min-width: 0;
+    }
+    .qnum{
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display:grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 950;
+      letter-spacing: .2px;
+      color: white;
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(59,130,246,.75));
+      box-shadow: 0 14px 26px rgba(124,58,237,.18);
+      flex: 0 0 auto;
+      user-select: none;
+    }
+    .qtext{
+      font-size: 14px;
+      font-weight: 850;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .qactions{
+      display:flex;
+      gap: 8px;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+    .flagBtn{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 900;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      user-select: none;
+    }
+    .flagBtn:hover{ transform: translateY(-1px); border-color: var(--line2); }
+    .flagBtn[aria-pressed="true"]{
+      border-color: rgba(245,158,11,.6);
+      background: rgba(245,158,11,.12);
+      color: var(--text);
+    }
+    .flagBtn:focus-visible{ outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    .opts{
+      padding: 12px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 920px){
+      .opts{ grid-template-columns: 1fr 1fr; }
+    }
+
+    .opt{
+      position: relative;
+      display:block;
+      cursor: pointer;
+      user-select: none;
+    }
+    .opt input{
+      position:absolute;
+      opacity:0;
+      pointer-events:none;
+    }
+    .optVisual{
+      display:flex;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 12px;
+      border-radius: var(--radius2);
+      border: 1px solid var(--line);
+      background: var(--optbg);
+      box-shadow: 0 10px 20px rgba(0,0,0,.10);
+      transition: transform .14s ease, border-color .14s ease, background .14s ease, box-shadow .14s ease;
+      min-height: 52px;
+    }
+    .opt:hover .optVisual{ transform: translateY(-1px); border-color: var(--line2); background: linear-gradient(180deg, var(--optbg), var(--optbg2)); }
+    .opt input:focus-visible + .optVisual{ outline: 3px solid var(--focus); outline-offset: 2px; }
+    .opt input:checked + .optVisual{
+      border-color: rgba(124,58,237,.85);
+      box-shadow: 0 0 0 2px rgba(124,58,237,.18) inset, 0 16px 30px rgba(124,58,237,.12);
+      background: linear-gradient(135deg, rgba(124,58,237,.16), rgba(255,255,255,.06));
+    }
+    body[data-theme="light"] .opt input:checked + .optVisual{
+      background: linear-gradient(135deg, rgba(124,58,237,.14), rgba(255,255,255,.65));
+    }
+    .optKey{
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      display:grid;
+      place-items:center;
+      font-family: var(--mono);
+      font-weight: 950;
+      color: var(--muted);
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      flex: 0 0 auto;
+    }
+    .opt input:checked + .optVisual .optKey{
+      color: white;
+      border-color: rgba(124,58,237,.35);
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(59,130,246,.8));
+    }
+    .optText{
+      font-size: 13px;
+      font-weight: 750;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .qfoot{
+      padding: 0 12px 12px;
+      display:flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .hint{
+      color: var(--muted2);
+      font-size: 12px;
+    }
+
+    .submitBar{
+      position: sticky;
+      bottom: 12px;
+      z-index: 20;
+      display:flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.08));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow2);
+    }
+    body[data-theme="light"] .submitBar{
+      background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.55));
+    }
+    .submitBar .left{
+      display:flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .submitBar .left strong{ color: var(--text); font-family: var(--mono); }
+    .submitBar .right{
+      display:flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .resultWrap{
+      display:flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .resultHero{
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .resultHeroTop{
+      padding: 14px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    .resultTitle{
+      display:flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .resultTitle h2{
+      margin: 0;
+      font-size: 16px;
+      font-weight: 920;
+      letter-spacing: .2px;
+      line-height: 1.15;
+    }
+    .resultTitle p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .scoreBadge{
+      display:flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 12px 22px rgba(0,0,0,.14);
+      user-select: none;
+    }
+    .scoreBadge .k{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .scoreBadge .v{
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 950;
+      letter-spacing: .3px;
+      color: var(--text);
+    }
+
+    .resultHeroMid{
+      padding: 12px 14px 14px;
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .filters{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .chipBtn{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 12px;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease, color .12s ease;
+    }
+    .chipBtn:hover{ transform: translateY(-1px); border-color: var(--line2); }
+    .chipBtn[aria-pressed="true"]{
+      color: var(--text);
+      border-color: rgba(124,58,237,.55);
+      background: rgba(124,58,237,.12);
+      box-shadow: 0 0 0 2px rgba(124,58,237,.14) inset;
+    }
+    .chipBtn:focus-visible{ outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    .answerList{
+      display:flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ansCard{
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+    .ansCard.correct{ border-color: rgba(34,197,94,.35); background: linear-gradient(180deg, rgba(34,197,94,.11), var(--card2)); }
+    .ansCard.incorrect{ border-color: rgba(239,68,68,.35); background: linear-gradient(180deg, rgba(239,68,68,.10), var(--card2)); }
+    .ansCard.unanswered{ border-color: rgba(245,158,11,.35); background: linear-gradient(180deg, rgba(245,158,11,.10), var(--card2)); }
+
+    .ansHead{
+      padding: 12px 12px 10px;
+      display:flex;
+      gap: 10px;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    .ansStatus{
+      margin-left: auto;
+      display:inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--muted);
+      user-select: none;
+      white-space: nowrap;
+    }
+    .ansCard.correct .ansStatus{ border-color: rgba(34,197,94,.45); background: var(--goodBg); color: var(--text); }
+    .ansCard.incorrect .ansStatus{ border-color: rgba(239,68,68,.45); background: var(--badBg); color: var(--text); }
+    .ansCard.unanswered .ansStatus{ border-color: rgba(245,158,11,.45); background: var(--naBg); color: var(--text); }
+
+    .ansBody{
+      padding: 12px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 860px){
+      .ansBody{ grid-template-columns: 1fr 1fr; }
+    }
+    .kv{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      border-radius: 14px;
+      padding: 10px 10px;
+      min-height: 56px;
+    }
+    .kv .k{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 850;
+      margin-bottom: 6px;
+    }
+    .kv .v{
+      font-size: 13px;
+      font-weight: 850;
+      line-height: 1.3;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .explain{
+      grid-column: 1 / -1;
+      border: 1px dashed var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 14px;
+      padding: 10px 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .srOnly{
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .overlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .overlay.show{ display: grid; }
+    .modal{
+      width: min(640px, 100%);
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(15,23,42,.92), rgba(15,23,42,.82));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    body[data-theme="light"] .modal{
+      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.86));
+    }
+    .modalHead{
+      padding: 14px 14px 12px;
+      display:flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    .modalHead h3{
+      margin: 0;
+      font-size: 14px;
+      font-weight: 950;
+      letter-spacing: .2px;
+    }
+    .modalBody{
+      padding: 12px 14px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .modalBody ul{
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+    .modalFoot{
+      padding: 12px 14px 14px;
+      display:flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 90;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: var(--shadow2);
+      display:none;
+      max-width: min(680px, calc(100% - 24px));
+      text-align: center;
+    }
+    body[data-theme="light"] .toast{ background: rgba(255,255,255,.8); }
+    .toast.show{ display:block; animation: pop .16s ease both; }
+    @keyframes pop{
+      from{ transform: translateX(-50%) translateY(8px); opacity: 0; }
+      to{ transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 980px){
+      .layout{
+        grid-template-columns: 1fr;
+      }
+      .panel{
+        position: relative;
+        top: 0;
+        order: 2;
+      }
+      .navGrid{
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+      }
+      .panelHeader{
+        position: sticky;
+        top: 82px;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+    }
+
+    @media (max-width: 520px){
+      .navGrid{ grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      .qJump{ height: 36px; border-radius: 11px; }
+      .title{ font-size: 15px; }
+      .subtitle{ font-size: 11px; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="backdrop" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="topbarInner">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">Q</div>
+          <div class="brandText">
+            <div class="title">தமிழ் வினாடி வினா</div>
+            <div class="subtitle">20 வினாக்கள் • மொத்த மதிப்பெண்கள்: <span style="font-family: var(--mono); font-weight: 950;">20</span> (ஒவ்வொரு வினா: 1)</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn ghost small" id="helpBtn" type="button">விதிமுறைகள்</button>
+          <button class="btn ghost small icon" id="themeBtn" type="button" aria-pressed="false">
+            <span aria-hidden="true" style="font-family: var(--mono); font-weight: 950;">☼/☾</span>
+            <span>தீம்</span>
+          </button>
+          <button class="btn danger small" id="resetBtn" type="button">மீட்டமை</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="quizView" class="view">
+        <div class="layout">
+          <aside class="panel" aria-label="வினா வழிசெலுத்தல்">
+            <div class="panelHeader">
+              <div class="h">வினாக்கள்</div>
+              <div class="s"><span id="navAnswered">0</span>/<span id="navTotal">20</span></div>
+            </div>
+            <div class="navGrid" id="navGrid" role="navigation" aria-label="வினா எண்கள்"></div>
+            <div class="legend" aria-label="விளக்கக் குறிப்பு">
+              <div class="pill good"><span class="dot" aria-hidden="true"></span><span>பதில்</span></div>
+              <div class="pill warn"><span class="dot" aria-hidden="true"></span><span>குறி</span></div>
+              <div class="pill neutral"><span class="dot" aria-hidden="true"></span><span>மீதம்</span></div>
+            </div>
+          </aside>
+
+          <div class="content">
+            <div class="hero" aria-label="சுருக்கம்">
+              <div class="heroTop">
+                <div class="note">
+                  குறிப்பு: வினாத்தாளில் <strong style="color: var(--text);">சரியான பதில்கள் காட்டப்படாது</strong>.
+                  <br />சமர்ப்பித்த பிறகு அடுத்த பக்கத்தில் (பதில் விசை) காணலாம்.
+                </div>
+                <div class="chips">
+                  <div class="chip">மொத்த வினாக்கள்: <strong id="chipTotal">20</strong></div>
+                  <div class="chip">மொத்த மதிப்பெண்கள்: <strong id="chipMarks">20</strong></div>
+                  <div class="chip">எடுத்த நேரம்: <strong id="elapsed">00:00</strong></div>
+                </div>
+              </div>
+              <div class="heroMid">
+                <div class="progressRow">
+                  <div class="stat">பதில் அளிக்கப்பட்டது: <strong><span id="answeredCount">0</span>/20</strong></div>
+                  <div class="stat">குறியிட்டவை: <strong><span id="flaggedCount">0</span></strong></div>
+                </div>
+                <div class="bar" aria-label="முன்னேற்றம்">
+                  <i id="progressFill" aria-hidden="true"></i>
+                </div>
+              </div>
+            </div>
+
+            <form id="quizForm" novalidate>
+              <div class="questionList" id="questionList" aria-label="வினாக்கள் பட்டியல்"></div>
+
+              <div class="submitBar" aria-label="சமர்ப்பிக்கும் பட்டை">
+                <div class="left">
+                  <span>மொத்த மதிப்பெண்கள்: <strong>20</strong></span>
+                  <span>•</span>
+                  <span>பதில்: <strong><span id="barAnswered">0</span>/20</strong></span>
+                </div>
+                <div class="right">
+                  <button class="btn ghost" id="scrollTopBtn" type="button">மேலே செல்ல</button>
+                  <button class="btn primary" id="submitBtn" type="submit">சமர்ப்பி</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultView" class="view hidden" aria-live="polite">
+        <div class="resultWrap">
+          <div class="resultHero">
+            <div class="resultHeroTop">
+              <div class="resultTitle">
+                <h2 id="resultHeading" tabindex="-1">பதில் விசை & முடிவுகள்</h2>
+                <p>சரியான பதில்கள் இப்போது மட்டும் காட்டப்படும். (வினாத்தாளில் இல்லை.)</p>
+              </div>
+              <div class="scoreBadge" aria-label="மதிப்பெண்">
+                <div>
+                  <div class="k">உங்கள் மதிப்பெண்</div>
+                  <div class="v"><span id="scoreOut">0</span>/<span id="scoreTotal">20</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="resultHeroMid">
+              <div class="chips" style="justify-content: space-between;">
+                <div class="chip">பதில் அளித்தது: <strong><span id="answeredOut">0</span>/20</strong></div>
+                <div class="chip">எடுத்த நேரம்: <strong id="timeOut">00:00</strong></div>
+                <div class="chip">தவறு/பதில் இல்லை: <strong><span id="missedOut">0</span></strong></div>
+              </div>
+
+              <div class="filters" aria-label="வடிகட்டி">
+                <button class="chipBtn" type="button" data-filter="all" aria-pressed="true">அனைத்தும்</button>
+                <button class="chipBtn" type="button" data-filter="correct" aria-pressed="false">சரி</button>
+                <button class="chipBtn" type="button" data-filter="incorrect" aria-pressed="false">தவறு</button>
+                <button class="chipBtn" type="button" data-filter="unanswered" aria-pressed="false">பதில் இல்லை</button>
+              </div>
+
+              <div class="actions" style="justify-content: flex-end;">
+                <button class="btn ghost" id="backToQuizBtn" type="button">கேள்விகள் பக்கம்</button>
+                <button class="btn ghost" id="printBtn" type="button">அச்சிடு</button>
+                <button class="btn primary" id="retryBtn" type="button">மீண்டும் முயற்சி</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="answerList" id="answerList" aria-label="பதில் பட்டியல்"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalHead">
+        <h3 id="modalTitle">தகவல்</h3>
+        <button class="btn ghost small" id="modalCloseBtn" type="button" aria-label="மூடு">மூடு</button>
+      </div>
+      <div class="modalBody" id="modalBody"></div>
+      <div class="modalFoot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try{
+        const QUESTIONS = [
+          {
+            id: 1,
+            question: "இந்தியாவின் தலைநகரம் எது?",
+            options: ["மும்பை", "சென்னை", "நியூ டெல்லி", "கொல்கத்தா"],
+            answer: 2,
+            explanation: "இந்தியாவின் நிர்வாகத் தலைநகரம் நியூ டெல்லி."
+          },
+          {
+            id: 2,
+            question: "தமிழ்நாட்டின் தலைநகரம் எது?",
+            options: ["மதுரை", "கோயம்புத்தூர்", "சென்னை", "திருச்சி"],
+            answer: 2,
+            explanation: "தமிழ்நாட்டின் தலைநகரம் சென்னை."
+          },
+          {
+            id: 3,
+            question: "பூமியின் இயற்கை துணைக்கோள் எது?",
+            options: ["செவ்வாய்", "சந்திரன்", "சனி", "வெள்ளி"],
+            answer: 1,
+            explanation: "பூமியின் இயற்கை துணைக்கோள் சந்திரன்."
+          },
+          {
+            id: 4,
+            question: "சூரிய குடும்பத்தில் மிகப் பெரிய கோள் எது?",
+            options: ["பூமி", "வியாழன்", "சனி", "செவ்வாய்"],
+            answer: 1,
+            explanation: "சூரிய குடும்பத்தில் மிகப் பெரிய கோள் வியாழன் (Jupiter)."
+          },
+          {
+            id: 5,
+            question: "தண்ணீர் (H₂O) எந்த இரண்டு மூலப்பொருள்களால் ஆனது?",
+            options: ["ஹைட்ரஜன் + ஆக்ஸிஜன்", "நைட்ரஜன் + ஆக்ஸிஜன்", "கார்பன் + ஆக்ஸிஜன்", "ஹீலியம் + ஆக்ஸிஜன்"],
+            answer: 0,
+            explanation: "தண்ணீர் ஹைட்ரஜன் மற்றும் ஆக்ஸிஜன் அணுக்களால் ஆனது (H₂O)."
+          },
+          {
+            id: 6,
+            question: "உலகில் உள்ள கண்டங்களின் எண்ணிக்கை எத்தனை?",
+            options: ["5", "6", "7", "8"],
+            answer: 2,
+            explanation: "பொதுவாக உலகில் 7 கண்டங்கள் என்று கூறப்படுகிறது."
+          },
+          {
+            id: 7,
+            question: "ஒரு சாதாரண ஆண்டில் உள்ள நாட்கள் எத்தனை?",
+            options: ["360", "365", "366", "364"],
+            answer: 1,
+            explanation: "சாதாரண ஆண்டில் 365 நாட்கள் இருக்கும்."
+          },
+          {
+            id: 8,
+            question: "இந்தியாவின் தேசிய விலங்கு எது?",
+            options: ["சிங்கம்", "வங்கப்புலி", "யானை", "கரடி"],
+            answer: 1,
+            explanation: "இந்தியாவின் தேசிய விலங்கு வங்கப்புலி (Bengal Tiger)."
+          },
+          {
+            id: 9,
+            question: "இந்தியாவின் தேசிய பறவை எது?",
+            options: ["காகம்", "மயில்", "குருவி", "கிளி"],
+            answer: 1,
+            explanation: "இந்தியாவின் தேசிய பறவை இந்திய மயில் (Peacock)."
+          },
+          {
+            id: 10,
+            question: "இரத்தத்தின் சிவப்பு நிறத்திற்கு காரணமான முக்கிய நிறமி (pigment) எது?",
+            options: ["குளோரோபில்", "ஹீமோகுளோபின்", "மெலனின்", "கேராட்டின்"],
+            answer: 1,
+            explanation: "ஹீமோகுளோபின் இரத்தத்திற்கு சிவப்பு நிறத்தை அளிக்கும்."
+          },
+          {
+            id: 11,
+            question: "மின்தொடரின் (Electric current) SI அலகு எது?",
+            options: ["வாட் (Watt)", "ஆம்பியர் (Ampere)", "ஓம் (Ohm)", "வோல்ட் (Volt)"],
+            answer: 1,
+            explanation: "மின்தொடரின் SI அலகு ஆம்பியர்."
+          },
+          {
+            id: 12,
+            question: "ஒரு காந்தத்திற்கு பொதுவாக எத்தனை துருவங்கள் உள்ளன?",
+            options: ["1", "2", "3", "4"],
+            answer: 1,
+            explanation: "காந்தத்திற்கு வட துருவம் மற்றும் தென் துருவம் என இரண்டு துருவங்கள் உள்ளன."
+          },
+          {
+            id: 13,
+            question: "தமிழ் உயிரெழுத்துகளின் முதல் எழுத்து எது?",
+            options: ["அ", "ஆ", "இ", "உ"],
+            answer: 0,
+            explanation: "தமிழ் உயிரெழுத்துகள் 'அ' என்ற எழுத்தில் தொடங்கும்."
+          },
+          {
+            id: 14,
+            question: "இந்திய தேசியக் கொடியின் மூன்று நிறங்கள் எவை?",
+            options: ["மஞ்சள் - வெள்ளை - நீலம்", "கேசரி - வெள்ளை - பச்சை", "சிவப்பு - வெள்ளை - கருப்பு", "நீலம் - பச்சை - வெள்ளை"],
+            answer: 1,
+            explanation: "இந்தியக் கொடி: கேசரி, வெள்ளை, பச்சை (மத்தியிலே அசோகச் சக்கரம்)."
+          },
+          {
+            id: 15,
+            question: "உலகின் மிக உயரமான மலைச்சிகரம் எது?",
+            options: ["கிலிமாஞ்சாரோ", "எவரெஸ்ட்", "K2", "மானஸ்லு"],
+            answer: 1,
+            explanation: "உலகின் மிக உயரமான மலைச்சிகரம் மவுண்ட் எவரெஸ்ட்."
+          },
+          {
+            id: 16,
+            question: "வானவில் பொதுவாக எத்தனை நிறங்கள் கொண்டது என்று கூறப்படுகிறது?",
+            options: ["5", "6", "7", "8"],
+            answer: 2,
+            explanation: "வானவில் 7 நிறங்கள் என்று பாரம்பரியமாக கூறப்படுகிறது."
+          },
+          {
+            id: 17,
+            question: "CPU என்பதன் விரிவாக்கம் (Full form) என்ன?",
+            options: ["Central Program Unit", "Central Processing Unit", "Computer Processing Unit", "Control Processing Unit"],
+            answer: 1,
+            explanation: "CPU = Central Processing Unit (மைய செயலாக்க அலகு)."
+          },
+          {
+            id: 18,
+            question: "வலைப்பக்கங்களை அமைக்க (Structure) பொதுவாக பயன்படுத்தப்படும் மொழி எது?",
+            options: ["HTML", "SQL", "Python", "C++"],
+            answer: 0,
+            explanation: "வலைப்பக்கத்தின் கட்டமைப்பிற்கு HTML பயன்படுகிறது."
+          },
+          {
+            id: 19,
+            question: "RAM என்பதன் விரிவாக்கம் (Full form) என்ன?",
+            options: ["Rapid Access Memory", "Random Access Memory", "Read And Manage", "Run All Memory"],
+            answer: 1,
+            explanation: "RAM = Random Access Memory."
+          },
+          {
+            id: 20,
+            question: "சூரியன் எந்த வகை விண்மீன் பொருள்?",
+            options: ["கிரகம்", "நட்சத்திரம்", "துணைக்கோள்", "கோமெட்"],
+            answer: 1,
+            explanation: "சூரியன் ஒரு நட்சத்திரம்."
+          }
+        ];
+
+        const $ = (sel, root=document) => root.querySelector(sel);
+        const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+        const els = {
+          navGrid: $('#navGrid'),
+          navAnswered: $('#navAnswered'),
+          navTotal: $('#navTotal'),
+          questionList: $('#questionList'),
+          answeredCount: $('#answeredCount'),
+          flaggedCount: $('#flaggedCount'),
+          barAnswered: $('#barAnswered'),
+          progressFill: $('#progressFill'),
+          elapsed: $('#elapsed'),
+          quizForm: $('#quizForm'),
+          submitBtn: $('#submitBtn'),
+          scrollTopBtn: $('#scrollTopBtn'),
+          helpBtn: $('#helpBtn'),
+          themeBtn: $('#themeBtn'),
+          resetBtn: $('#resetBtn'),
+
+          quizView: $('#quizView'),
+          resultView: $('#resultView'),
+          resultHeading: $('#resultHeading'),
+          scoreOut: $('#scoreOut'),
+          scoreTotal: $('#scoreTotal'),
+          answeredOut: $('#answeredOut'),
+          missedOut: $('#missedOut'),
+          timeOut: $('#timeOut'),
+          answerList: $('#answerList'),
+          backToQuizBtn: $('#backToQuizBtn'),
+          retryBtn: $('#retryBtn'),
+          printBtn: $('#printBtn'),
+
+          overlay: $('#overlay'),
+          modalTitle: $('#modalTitle'),
+          modalBody: $('#modalBody'),
+          modalFoot: $('#modalFoot'),
+          modalCloseBtn: $('#modalCloseBtn'),
+
+          toast: $('#toast')
+        };
+
+        const state = {
+          userAnswers: new Array(QUESTIONS.length).fill(null),
+          flagged: new Array(QUESTIONS.length).fill(false),
+          startedAt: performance.now(),
+          elapsedMs: 0,
+          timerId: null,
+          lastFocus: null,
+          filter: 'all'
+        };
+
+        function formatTime(ms){
+          const totalSec = Math.max(0, Math.floor(ms / 1000));
+          const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+          const s = String(totalSec % 60).padStart(2, '0');
+          return `${m}:${s}`;
+        }
+
+        function showToast(msg){
+          els.toast.textContent = msg;
+          els.toast.classList.add('show');
+          window.clearTimeout(showToast._t);
+          showToast._t = window.setTimeout(() => els.toast.classList.remove('show'), 2200);
+        }
+
+        function openModal({ title, bodyHTML, actions }){
+          state.lastFocus = document.activeElement;
+          els.modalTitle.textContent = title;
+          els.modalBody.innerHTML = bodyHTML;
+          els.modalFoot.innerHTML = '';
+          (actions || []).forEach(a => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `btn ${a.variant || 'ghost'}`;
+            b.textContent = a.label;
+            b.addEventListener('click', () => {
+              try{ a.onClick && a.onClick(); } catch(e){ console.error(e); }
+            });
+            els.modalFoot.appendChild(b);
+          });
+          els.overlay.classList.add('show');
+          els.overlay.setAttribute('aria-hidden', 'false');
+
+          // Focus the first action button if possible
+          const focusTarget = els.modalFoot.querySelector('button') || els.modalCloseBtn;
+          focusTarget.focus({preventScroll:true});
+        }
+
+        function closeModal(){
+          els.overlay.classList.remove('show');
+          els.overlay.setAttribute('aria-hidden', 'true');
+          els.modalBody.innerHTML = '';
+          els.modalFoot.innerHTML = '';
+          if(state.lastFocus && typeof state.lastFocus.focus === 'function'){
+            state.lastFocus.focus({preventScroll:true});
+          }
+        }
+
+        function trapFocus(e){
+          if(!els.overlay.classList.contains('show')) return;
+          if(e.key === 'Escape'){
+            e.preventDefault();
+            closeModal();
+            return;
+          }
+          if(e.key !== 'Tab') return;
+          const focusables = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', els.overlay)
+            .filter(el => !el.hasAttribute('disabled') && el.offsetParent !== null);
+          if(focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if(e.shiftKey && document.activeElement === first){
+            e.preventDefault();
+            last.focus();
+          } else if(!e.shiftKey && document.activeElement === last){
+            e.preventDefault();
+            first.focus();
+          }
+        }
+
+        function buildNav(){
+          els.navGrid.innerHTML = '';
+          QUESTIONS.forEach((q, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'qJump';
+            btn.textContent = String(q.id);
+            btn.setAttribute('data-idx', String(idx));
+            btn.setAttribute('aria-label', `வினா ${q.id}க்கு செல்ல`);
+            btn.addEventListener('click', () => {
+              const card = document.getElementById(`card-${q.id}`);
+              if(card){
+                card.scrollIntoView({behavior:'smooth', block:'start'});
+                card.classList.remove('flash');
+                void card.offsetWidth;
+                card.classList.add('flash');
+                window.setTimeout(() => card.classList.remove('flash'), 260);
+              }
+            });
+            els.navGrid.appendChild(btn);
+          });
+          injectFlashCSS();
+        }
+
+        function injectFlashCSS(){
+          if(injectFlashCSS._done) return;
+          injectFlashCSS._done = true;
+          const style = document.createElement('style');
+          style.textContent = `
+            .flash{ animation: flash .26s ease; }
+            @keyframes flash{
+              from{ box-shadow: 0 0 0 0 rgba(124,58,237,.0), var(--shadow2); }
+              50%{ box-shadow: 0 0 0 4px rgba(124,58,237,.18), var(--shadow2); }
+              to{ box-shadow: 0 0 0 0 rgba(124,58,237,.0), var(--shadow2); }
+            }
+          `;
+          document.head.appendChild(style);
+        }
+
+        function buildQuestions(){
+          els.questionList.innerHTML = '';
+          const letters = ['A','B','C','D'];
+
+          QUESTIONS.forEach((q, idx) => {
+            const card = document.createElement('section');
+            card.className = 'qcard';
+            card.id = `card-${q.id}`;
+            card.setAttribute('data-idx', String(idx));
+
+            const head = document.createElement('div');
+            head.className = 'qhead';
+
+            const titleWrap = document.createElement('div');
+            titleWrap.className = 'qtitle';
+            titleWrap.id = `qtitle-${q.id}`;
+
+            const num = document.createElement('div');
+            num.className = 'qnum';
+            num.textContent = String(q.id);
+
+            const qtext = document.createElement('div');
+            qtext.className = 'qtext';
+            qtext.textContent = q.question;
+
+            titleWrap.appendChild(num);
+            titleWrap.appendChild(qtext);
+
+            const actions = document.createElement('div');
+            actions.className = 'qactions';
+
+            const flagBtn = document.createElement('button');
+            flagBtn.type = 'button';
+            flagBtn.className = 'flagBtn';
+            flagBtn.textContent = 'குறி';
+            flagBtn.setAttribute('aria-pressed', 'false');
+            flagBtn.setAttribute('aria-label', `வினா ${q.id} - பரிசீலனைக்கு குறியிடு`);
+            flagBtn.addEventListener('click', () => {
+              state.flagged[idx] = !state.flagged[idx];
+              flagBtn.setAttribute('aria-pressed', String(state.flagged[idx]));
+              updateAllStatus();
+            });
+
+            actions.appendChild(flagBtn);
+
+            head.appendChild(titleWrap);
+            head.appendChild(actions);
+
+            const opts = document.createElement('div');
+            opts.className = 'opts';
+            opts.setAttribute('role', 'radiogroup');
+            opts.setAttribute('aria-labelledby', `qtitle-${q.id}`);
+
+            q.options.forEach((optText, optIdx) => {
+              const label = document.createElement('label');
+              label.className = 'opt';
+
+              const input = document.createElement('input');
+              input.type = 'radio';
+              input.name = `q${q.id}`;
+              input.value = String(optIdx);
+
+              input.addEventListener('change', () => {
+                state.userAnswers[idx] = optIdx;
+                updateAllStatus();
+              });
+
+              const visual = document.createElement('span');
+              visual.className = 'optVisual';
+
+              const key = document.createElement('span');
+              key.className = 'optKey';
+              key.textContent = letters[optIdx] || String(optIdx+1);
+
+              const text = document.createElement('span');
+              text.className = 'optText';
+              text.textContent = optText;
+
+              visual.appendChild(key);
+              visual.appendChild(text);
+
+              label.appendChild(input);
+              label.appendChild(visual);
+
+              opts.appendChild(label);
+            });
+
+            const foot = document.createElement('div');
+            foot.className = 'qfoot';
+
+            const hint = document.createElement('div');
+            hint.className = 'hint';
+            hint.textContent = 'சரியான பதில் இங்கே காட்டப்படாது.';
+
+            const jumpInfo = document.createElement('div');
+            jumpInfo.className = 'hint';
+            jumpInfo.textContent = 'மேலே உள்ள வினா எண்களை தட்டிச் சென்று பார்க்கலாம்.';
+
+            foot.appendChild(hint);
+            foot.appendChild(jumpInfo);
+
+            card.appendChild(head);
+            card.appendChild(opts);
+            card.appendChild(foot);
+
+            els.questionList.appendChild(card);
+          });
+        }
+
+        function updateAllStatus(){
+          const answered = state.userAnswers.filter(v => v !== null).length;
+          const flagged = state.flagged.filter(Boolean).length;
+          const total = QUESTIONS.length;
+
+          els.answeredCount.textContent = String(answered);
+          els.flaggedCount.textContent = String(flagged);
+          els.barAnswered.textContent = String(answered);
+
+          els.navAnswered.textContent = String(answered);
+          els.navTotal.textContent = String(total);
+
+          const pct = total ? (answered / total) * 100 : 0;
+          els.progressFill.style.width = `${pct.toFixed(2)}%`;
+
+          $$('.qJump', els.navGrid).forEach(btn => {
+            const idx = Number(btn.getAttribute('data-idx'));
+            btn.classList.toggle('answered', state.userAnswers[idx] !== null);
+            btn.classList.toggle('flagged', !!state.flagged[idx]);
+          });
+        }
+
+        function startTimer(){
+          if(state.timerId) window.clearInterval(state.timerId);
+          state.startedAt = performance.now();
+          state.elapsedMs = 0;
+          els.elapsed.textContent = '00:00';
+
+          state.timerId = window.setInterval(() => {
+            state.elapsedMs = performance.now() - state.startedAt;
+            els.elapsed.textContent = formatTime(state.elapsedMs);
+          }, 250);
+        }
+
+        function stopTimer(){
+          if(state.timerId){
+            window.clearInterval(state.timerId);
+            state.timerId = null;
+          }
+        }
+
+        function unansweredIndices(){
+          const missing = [];
+          for(let i=0;i<QUESTIONS.length;i++){
+            if(state.userAnswers[i] === null) missing.push(i+1);
+          }
+          return missing;
+        }
+
+        function computeScore(){
+          let score = 0;
+          for(let i=0;i<QUESTIONS.length;i++){
+            if(state.userAnswers[i] === QUESTIONS[i].answer) score++;
+          }
+          return score;
+        }
+
+        function goToResults(){
+          stopTimer();
+
+          const total = QUESTIONS.length;
+          const answered = state.userAnswers.filter(v => v !== null).length;
+          const score = computeScore();
+          const missed = total - score;
+
+          els.scoreOut.textContent = String(score);
+          els.scoreTotal.textContent = String(total);
+          els.answeredOut.textContent = String(answered);
+          els.missedOut.textContent = String(missed);
+          els.timeOut.textContent = formatTime(state.elapsedMs);
+
+          renderAnswerList();
+
+          els.quizView.classList.add('hidden');
+          els.resultView.classList.remove('hidden');
+          window.location.hash = '#answers';
+
+          // Focus heading for accessibility
+          window.setTimeout(() => els.resultHeading.focus({preventScroll:true}), 60);
+        }
+
+        function renderAnswerList(){
+          els.answerList.innerHTML = '';
+          QUESTIONS.forEach((q, idx) => {
+            const ua = state.userAnswers[idx];
+            const ca = q.answer;
+
+            let status = 'unanswered';
+            if(ua === null) status = 'unanswered';
+            else if(ua === ca) status = 'correct';
+            else status = 'incorrect';
+
+            const card = document.createElement('article');
+            card.className = `ansCard ${status}`;
+            card.setAttribute('data-status', status);
+
+            const head = document.createElement('div');
+            head.className = 'ansHead';
+
+            const num = document.createElement('div');
+            num.className = 'qnum';
+            num.textContent = String(q.id);
+
+            const title = document.createElement('div');
+            title.style.display = 'flex';
+            title.style.flexDirection = 'column';
+            title.style.gap = '4px';
+            title.style.minWidth = '0';
+
+            const qt = document.createElement('div');
+            qt.className = 'qtext';
+            qt.textContent = q.question;
+
+            const sub = document.createElement('div');
+            sub.className = 'hint';
+            sub.textContent = 'விருப்பங்கள்: ' + q.options.join(' • ');
+
+            title.appendChild(qt);
+            title.appendChild(sub);
+
+            const badge = document.createElement('div');
+            badge.className = 'ansStatus';
+            badge.textContent = status === 'correct' ? 'சரி' : (status === 'incorrect' ? 'தவறு' : 'பதில் இல்லை');
+
+            head.appendChild(num);
+            head.appendChild(title);
+            head.appendChild(badge);
+
+            const body = document.createElement('div');
+            body.className = 'ansBody';
+
+            const your = document.createElement('div');
+            your.className = 'kv';
+            const yk = document.createElement('div');
+            yk.className = 'k';
+            yk.textContent = 'உங்கள் பதில்';
+            const yv = document.createElement('div');
+            yv.className = 'v';
+            yv.textContent = ua === null ? '— (பதில் இல்லை)' : q.options[ua];
+            your.appendChild(yk); your.appendChild(yv);
+
+            const correct = document.createElement('div');
+            correct.className = 'kv';
+            const ck = document.createElement('div');
+            ck.className = 'k';
+            ck.textContent = 'சரியான பதில்';
+            const cv = document.createElement('div');
+            cv.className = 'v';
+            cv.textContent = q.options[ca];
+            correct.appendChild(ck); correct.appendChild(cv);
+
+            const exp = document.createElement('div');
+            exp.className = 'explain';
+            exp.textContent = q.explanation;
+
+            body.appendChild(your);
+            body.appendChild(correct);
+            body.appendChild(exp);
+
+            card.appendChild(head);
+            card.appendChild(body);
+
+            els.answerList.appendChild(card);
+          });
+
+          applyFilter(state.filter);
+        }
+
+        function applyFilter(filter){
+          state.filter = filter;
+          const cards = $$('.ansCard', els.answerList);
+          cards.forEach(c => {
+            const s = c.getAttribute('data-status');
+            const show = (filter === 'all') || (s === filter);
+            c.classList.toggle('hidden', !show);
+          });
+          $$('.chipBtn[data-filter]', document).forEach(btn => {
+            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter') === filter));
+          });
+        }
+
+        function goToQuiz(keepAnswers=true){
+          if(!keepAnswers){
+            state.userAnswers = new Array(QUESTIONS.length).fill(null);
+            state.flagged = new Array(QUESTIONS.length).fill(false);
+            buildNav();
+            buildQuestions();
+          } else {
+            // Keep UI, just swap view
+          }
+          els.resultView.classList.add('hidden');
+          els.quizView.classList.remove('hidden');
+          window.location.hash = '#quiz';
+          updateAllStatus();
+
+          // Scroll to top for convenience
+          window.setTimeout(() => window.scrollTo({top: 0, behavior:'smooth'}), 30);
+
+          // Restart timer only if starting fresh
+          if(!keepAnswers){
+            startTimer();
+          } else {
+            // If returning to quiz, keep elapsed ticking (resume)
+            startTimer();
+          }
+        }
+
+        function resetEverything(){
+          openModal({
+            title: 'மீட்டமை',
+            bodyHTML: `
+              <div style="color: var(--muted);">
+                நீங்கள் தேர்ந்தெடுத்த அனைத்து பதில்களும் அழிக்கப்படும்.
+                <br />மீட்டமை செய்ய வேண்டுமா?
+              </div>
+            `,
+            actions: [
+              { label: 'வேண்டாம்', variant: 'ghost', onClick: () => closeModal() },
+              { label: 'ஆம், மீட்டமை', variant: 'danger', onClick: () => {
+                closeModal();
+                state.userAnswers = new Array(QUESTIONS.length).fill(null);
+                state.flagged = new Array(QUESTIONS.length).fill(false);
+                buildNav();
+                buildQuestions();
+                updateAllStatus();
+                startTimer();
+                showToast('மீட்டமை செய்யப்பட்டது.');
+                window.scrollTo({top: 0, behavior:'smooth'});
+              }}
+            ]
+          });
+        }
+
+        // Wire up events
+        els.modalCloseBtn.addEventListener('click', closeModal);
+        els.overlay.addEventListener('click', (e) => {
+          if(e.target === els.overlay) closeModal();
+        });
+        document.addEventListener('keydown', trapFocus);
+
+        els.scrollTopBtn.addEventListener('click', () => window.scrollTo({top: 0, behavior:'smooth'}));
+
+        els.helpBtn.addEventListener('click', () => {
+          openModal({
+            title: 'விதிமுறைகள்',
+            bodyHTML: `
+              <div>
+                <ul>
+                  <li>மொத்தம் <strong style="color: var(--text);">20</strong> வினாக்கள்.</li>
+                  <li>ஒவ்வொரு சரியான பதிலுக்கும் <strong style="color: var(--text);">1</strong> மதிப்பெண்.</li>
+                  <li>வினாத்தாளில் சரியான பதில்கள்/குறிப்புகள் காட்டப்படாது.</li>
+                  <li><strong style="color: var(--text);">சமர்ப்பி</strong> அழுத்திய பிறகு அடுத்த பக்கத்தில் (பதில் விசை) சரியான பதில்கள் காட்டப்படும்.</li>
+                  <li><strong style="color: var(--text);">குறி</strong> பொத்தானால் வினாவை பரிசீலனைக்கு குறியிடலாம் (மதிப்பெண்களுக்கு இது பாதிப்பு இல்லை).</li>
+                </ul>
+              </div>
+            `,
+            actions: [
+              { label: 'சரி', variant: 'primary', onClick: () => closeModal() }
+            ]
+          });
+        });
+
+        els.themeBtn.addEventListener('click', () => {
+          const isLight = document.body.getAttribute('data-theme') === 'light';
+          document.body.setAttribute('data-theme', isLight ? 'dark' : 'light');
+          els.themeBtn.setAttribute('aria-pressed', String(!isLight));
+          showToast(isLight ? 'இருள் தீம் இயக்கப்பட்டது.' : 'ஒளி தீம் இயக்கப்பட்டது.');
+        });
+
+        els.resetBtn.addEventListener('click', resetEverything);
+
+        els.quizForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const missing = unansweredIndices();
+          if(missing.length){
+            const list = missing.slice(0, 20).join(', ');
+            openModal({
+              title: 'சமர்ப்பிக்கும் முன்',
+              bodyHTML: `
+                <div>
+                  கீழ்காணும் வினாக்களுக்கு இன்னும் பதில் அளிக்கவில்லை:
+                  <div style="margin-top:10px; font-family: var(--mono); color: var(--text); font-weight: 950;">
+                    ${list}
+                  </div>
+                  <div style="margin-top:10px;">
+                    நீங்கள் விரும்பினால் மீண்டும் சென்று பதிலளிக்கலாம், அல்லது இப்படியே சமர்ப்பிக்கலாம்.
+                  </div>
+                </div>
+              `,
+              actions: [
+                { label: 'திரும்ப செல்ல', variant: 'ghost', onClick: () => closeModal() },
+                { label: 'இப்படியே சமர்ப்பி', variant: 'primary', onClick: () => { closeModal(); goToResults(); } }
+              ]
+            });
+          } else {
+            goToResults();
+          }
+        });
+
+        els.backToQuizBtn.addEventListener('click', () => {
+          // Keep answers, but timer restarts for convenience
+          goToQuiz(true);
+          showToast('கேள்விகள் பக்கத்திற்கு திரும்பினீர்கள்.');
+        });
+
+        els.retryBtn.addEventListener('click', () => {
+          // Full restart to take again
+          state.userAnswers = new Array(QUESTIONS.length).fill(null);
+          state.flagged = new Array(QUESTIONS.length).fill(false);
+          buildNav();
+          buildQuestions();
+          updateAllStatus();
+          els.resultView.classList.add('hidden');
+          els.quizView.classList.remove('hidden');
+          window.location.hash = '#quiz';
+          startTimer();
+          window.scrollTo({top: 0, behavior:'smooth'});
+          showToast('புதிய முயற்சி தொடங்கப்பட்டது.');
+        });
+
+        els.printBtn.addEventListener('click', () => window.print());
+
+        $$('.chipBtn[data-filter]').forEach(btn => {
+          btn.addEventListener('click', () => applyFilter(btn.getAttribute('data-filter')));
+        });
+
+        // Init
+        buildNav();
+        buildQuestions();
+        updateAllStatus();
+        startTimer();
+
+        // Ensure we start on quiz view (no separate home page)
+        els.quizView.classList.remove('hidden');
+        els.resultView.classList.add('hidden');
+        window.location.hash = '#quiz';
+
+      } catch(err){
+        console.error(err);
+        alert('ஏதோ பிழை ஏற்பட்டுள்ளது. தயவுசெய்து பக்கத்தை மீண்டும் ஏற்றவும்.');
+      }
+    });
+  </script>
+</body>
+</html>
